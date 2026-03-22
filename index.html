@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Usama Bashir — Developer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200;12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800;12..96,900&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+<style>
+/* ─────────────────────────────────────────
+   RESET & BASE
+───────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, 'Helvetica Neue', sans-serif;
+  background: #fff;
+  color: #1d1d1f;
+  overflow-x: hidden;
+}
+
+/* ─────────────────────────────────────────
+   APPLE TOKENS
+───────────────────────────────────────── */
+:root {
+  --bg:        #ffffff;
+  --bg-alt:    #f5f5f7;
+  --bg-dark:   #1d1d1f;
+  --text:      #1d1d1f;
+  --text-2:    #6e6e73;
+  --text-3:    #86868b;
+  --blue:      #0066cc;
+  --blue-h:    #0077ed;
+  --border:    #d2d2d7;
+  --card-bg:   #f5f5f7;
+}
+
+/* ─────────────────────────────────────────
+   SCROLL PROGRESS
+───────────────────────────────────────── */
+#spb {
+  position: fixed; top: 0; left: 0; height: 2px;
+  background: var(--blue); z-index: 9999;
+  transition: width .1s linear;
+  width: 0%;
+}
+
+/* ─────────────────────────────────────────
+   NAV  — exact Apple.com nav
+───────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+  height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,.82);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(0,0,0,.12);
+}
+.nav-inner {
+  width: 100%; max-width: 980px;
+  padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-brand {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 17px; font-weight: 700; letter-spacing: -.3px;
+  color: var(--text); text-decoration: none;
+}
+.nav-links {
+  display: flex; gap: 0; list-style: none;
+}
+.nav-links a {
+  font-size: 13px; font-weight: 400; color: var(--text-2);
+  text-decoration: none; padding: 0 10px;
+  transition: color .15s;
+}
+.nav-links a:hover { color: var(--text); }
+.nav-cta-link {
+  font-size: 13px; font-weight: 400;
+  color: var(--blue); text-decoration: none;
+  transition: color .15s;
+}
+.nav-cta-link:hover { color: var(--blue-h); }
+
+/* ─────────────────────────────────────────
+   APPLE EYEBROW
+───────────────────────────────────────── */
+.eyebrow {
+  font-size: 15px; font-weight: 600;
+  color: var(--blue);
+  letter-spacing: -.1px;
+  display: block; margin-bottom: 8px;
+}
+
+/* ─────────────────────────────────────────
+   APPLE HEADLINE SIZES
+───────────────────────────────────────── */
+.headline-xl {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(48px, 7vw, 96px);
+  font-weight: 800;
+  letter-spacing: -3px;
+  line-height: .95;
+  color: var(--text);
+}
+.headline-lg {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(36px, 5.5vw, 72px);
+  font-weight: 700;
+  letter-spacing: -2.5px;
+  line-height: 1;
+  color: var(--text);
+}
+.headline-md {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(24px, 3.5vw, 40px);
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+/* Apple body copy */
+.body-copy {
+  font-size: 19px; font-weight: 300; line-height: 1.6;
+  color: var(--text-2); max-width: 560px;
+}
+.body-copy-sm {
+  font-size: 15px; font-weight: 400; line-height: 1.65;
+  color: var(--text-2);
+}
+
+/* ─────────────────────────────────────────
+   APPLE LINK  "Learn more ›"
+───────────────────────────────────────── */
+.apple-link {
+  display: inline-flex; align-items: center; gap: 3px;
+  font-size: 17px; font-weight: 400;
+  color: var(--blue); text-decoration: none;
+  transition: color .15s;
+}
+.apple-link::after { content: ' ›'; font-size: 19px; line-height: 1; }
+.apple-link:hover { color: var(--blue-h); }
+.apple-link-sm {
+  display: inline-flex; align-items: center; gap: 3px;
+  font-size: 14px; font-weight: 400;
+  color: var(--blue); text-decoration: none;
+  transition: color .15s;
+}
+.apple-link-sm::after { content: ' ›'; }
+.apple-link-sm:hover { color: var(--blue-h); }
+
+/* ─────────────────────────────────────────
+   APPLE BUTTON
+───────────────────────────────────────── */
+.apple-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 14px; font-weight: 500;
+  background: var(--blue); color: #fff;
+  padding: 10px 22px; border-radius: 980px;
+  text-decoration: none;
+  transition: background .2s;
+}
+.apple-btn:hover { background: var(--blue-h); }
+
+.apple-btn-outline {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 14px; font-weight: 500;
+  background: transparent; color: var(--blue);
+  border: 1.5px solid var(--blue);
+  padding: 9px 22px; border-radius: 980px;
+  text-decoration: none;
+  transition: background .2s, color .2s;
+}
+.apple-btn-outline:hover { background: var(--blue); color: #fff; }
+
+/* ─────────────────────────────────────────
+   SECTIONS  — Apple uses very generous padding
+───────────────────────────────────────── */
+.section {
+  padding: 100px 24px;
+  text-align: center;
+}
+.section-left { text-align: left; }
+.section-inner {
+  max-width: 980px; margin: 0 auto;
+}
+.section-inner-wide {
+  max-width: 1240px; margin: 0 auto;
+}
+.section-inner-narrow {
+  max-width: 680px; margin: 0 auto;
+}
+
+/* ─────────────────────────────────────────
+   FULL-WIDTH SECTION BACKGROUNDS
+───────────────────────────────────────── */
+.bg-white { background: var(--bg); }
+.bg-alt   { background: var(--bg-alt); }
+.bg-dark  { background: var(--bg-dark); }
+.bg-dark .headline-xl,
+.bg-dark .headline-lg,
+.bg-dark .headline-md { color: #f5f5f7; }
+.bg-dark .body-copy { color: #a1a1a6; }
+.bg-dark .eyebrow { color: #2997ff; }
+.bg-dark .apple-link { color: #2997ff; }
+.bg-dark .apple-link:hover { color: #fff; }
+
+/* ─────────────────────────────────────────
+   DIVIDER
+───────────────────────────────────────── */
+.divider { height: 1px; background: var(--border); }
+
+/* ─────────────────────────────────────────
+   HERO
+───────────────────────────────────────── */
+.hero {
+  padding: 130px 24px 100px;
+  text-align: center;
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+/* subtle radial glow behind hero text */
+.hero::before {
+  content: '';
+  position: absolute;
+  width: 900px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0,102,204,.06) 0%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -55%);
+  pointer-events: none;
+}
+.hero-inner { position: relative; z-index: 1; }
+
+/* LIVE BADGE — Apple "New" label */
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 13px; font-weight: 500;
+  color: var(--text-2);
+  margin-bottom: 20px;
+  letter-spacing: .1px;
+}
+.badge-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #34c759;
+  box-shadow: 0 0 0 3px rgba(52,199,89,.2);
+  animation: pd 2.4s ease-in-out infinite;
+}
+@keyframes pd {
+  0%,100% { box-shadow: 0 0 0 3px rgba(52,199,89,.2); }
+  50%      { box-shadow: 0 0 0 7px rgba(52,199,89,.04); }
+}
+
+/* TYPING */
+.hero-typing {
+  font-size: 21px; font-weight: 300;
+  color: var(--text-2); margin-top: 20px; min-height: 32px;
+}
+.hero-typing .tw { color: var(--text); font-weight: 500; }
+.tcur {
+  display: inline-block; width: 2px; height: 1.1em;
+  background: var(--blue); border-radius: 2px;
+  vertical-align: middle; margin-left: 2px;
+  animation: tcb .85s step-end infinite;
+}
+@keyframes tcb { 0%,100%{opacity:1} 50%{opacity:0} }
+
+.hero-btns {
+  display: flex; gap: 12px;
+  justify-content: center; flex-wrap: wrap;
+  margin-top: 36px;
+}
+
+/* ─────────────────────────────────────────
+   STAT STRIP  — Apple "by the numbers"
+───────────────────────────────────────── */
+.stat-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--bg);
+}
+.stat-cell {
+  padding: 52px 24px;
+  text-align: center;
+  border-right: 1px solid var(--border);
+}
+.stat-cell:last-child { border-right: none; }
+.stat-num {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(44px, 6vw, 76px);
+  font-weight: 800; letter-spacing: -3px;
+  line-height: 1; color: var(--text);
+  display: block; margin-bottom: 10px;
+}
+.stat-desc { font-size: 14px; font-weight: 400; color: var(--text-3); line-height: 1.5; }
+
+/* ─────────────────────────────────────────
+   FEATURE ROW  — Apple "icon + text" grid
+───────────────────────────────────────── */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  margin-top: 64px;
+}
+.feature-cell {
+  background: var(--bg);
+  padding: 44px 36px;
+  transition: background .2s;
+}
+.feature-cell:hover { background: var(--bg-alt); }
+.feature-icon {
+  width: 48px; height: 48px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 20px;
+  color: var(--blue);
+}
+.feature-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 19px; font-weight: 700;
+  letter-spacing: -.5px;
+  color: var(--text); margin-bottom: 10px;
+}
+.feature-desc {
+  font-size: 15px; font-weight: 400;
+  color: var(--text-2); line-height: 1.65;
+}
+
+/* ─────────────────────────────────────────
+   PROJECT CARD  — Apple product card
+───────────────────────────────────────── */
+.proj-grid {
+  display: flex; flex-direction: column; gap: 24px;
+  margin-top: 64px;
+}
+.proj-card {
+  background: var(--bg-alt);
+  border-radius: 22px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 420px;
+  text-decoration: none; color: inherit;
+  transition: transform .4s cubic-bezier(.23,1,.32,1), box-shadow .4s;
+}
+.proj-card:hover {
+  transform: translateY(-4px) scale(1.006);
+  box-shadow: 0 20px 60px rgba(0,0,0,.1);
+}
+.proj-card.flip { direction: rtl; }
+.proj-card.flip > * { direction: ltr; }
+
+/* visual half */
+.proj-vis {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 16px; padding: 56px;
+  position: relative; overflow: hidden;
+}
+.proj-vis-resume  { background: linear-gradient(145deg, #dbeeff, #cce4ff); }
+.proj-vis-roadmap { background: linear-gradient(145deg, #d4f0e0, #c0e8ce); }
+.proj-vis-trading { background: linear-gradient(145deg, #ffecd5, #ffddb8); }
+
+/* floating card art */
+.vis-card {
+  width: 120px; padding: 16px;
+  background: rgba(255,255,255,.85);
+  border-radius: 14px;
+  box-shadow: 0 16px 48px rgba(0,0,0,.12);
+  backdrop-filter: blur(8px);
+  transition: transform .5s cubic-bezier(.23,1,.32,1);
+}
+.proj-card:hover .vis-card { transform: translateY(-10px) rotate(-2deg) scale(1.04); }
+.vis-line {
+  height: 7px; border-radius: 4px; margin-bottom: 6px;
+  background: rgba(0,0,0,.1);
+}
+.vis-line.w100 { width: 100%; }
+.vis-line.w75  { width: 75%; }
+.vis-line.w55  { width: 55%; background: rgba(0,102,204,.25); }
+.vis-avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: linear-gradient(135deg, #60a5fa, #3b82f6);
+  margin-bottom: 10px;
+}
+
+/* path nodes for roadmap */
+.vis-nodes { display: flex; flex-direction: column; align-items: center; gap: 0; }
+.vn {
+  width: 14px; height: 14px; border-radius: 50%;
+  border: 2.5px solid; position: relative;
+}
+.vn::after {
+  content: ''; position: absolute;
+  width: 2px; height: 20px; left: 50%; top: 100%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,.1);
+}
+.vn:last-child::after { display: none; }
+.vn-active { border-color: #34c759; background: rgba(52,199,89,.15); }
+.vn-done   { border-color: rgba(0,0,0,.2); }
+.vn-wrap { display: flex; flex-direction: column; align-items: center; }
+
+/* candlestick */
+.candles { display: flex; align-items: flex-end; gap: 9px; height: 80px; }
+.cnd { display: flex; flex-direction: column; align-items: center; }
+.cnd-wick { width: 2px; border-radius: 2px; }
+.cnd-body { width: 12px; border-radius: 3px; }
+.up .cnd-body { background: #34c759; }
+.up .cnd-wick { background: #34c759; }
+.dn .cnd-body { background: #ff3b30; }
+.dn .cnd-wick { background: #ff3b30; }
+
+/* content half */
+.proj-content {
+  display: flex; flex-direction: column;
+  justify-content: center;
+  padding: 64px 56px;
+}
+.proj-num {
+  font-size: 12px; font-weight: 600;
+  color: var(--text-3); letter-spacing: 1.5px;
+  text-transform: uppercase; margin-bottom: 20px;
+}
+.proj-tag {
+  display: inline-block;
+  font-size: 12px; font-weight: 600; letter-spacing: .8px;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 10px;
+}
+.proj-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(28px, 3.5vw, 44px);
+  font-weight: 800; letter-spacing: -1.8px;
+  line-height: 1; color: var(--text);
+  margin-bottom: 18px;
+}
+.proj-body {
+  font-size: 16px; font-weight: 300;
+  color: var(--text-2); line-height: 1.75;
+  margin-bottom: 32px;
+}
+.proj-links { display: flex; gap: 20px; align-items: center; }
+
+/* ─────────────────────────────────────────
+   ABOUT SECTION
+───────────────────────────────────────── */
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: start;
+  margin-top: 64px; text-align: left;
+}
+.about-prose p {
+  font-size: 17px; font-weight: 300;
+  color: var(--text-2); line-height: 1.75;
+  margin-bottom: 20px;
+}
+.about-prose p strong { color: var(--text); font-weight: 600; }
+
+/* ─────────────────────────────────────────
+   SKILLS SECTION
+───────────────────────────────────────── */
+.skills-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 20px; margin-top: 64px; text-align: left;
+}
+.skill-item {
+  padding: 32px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.skill-item:hover {
+  border-color: #b0b0b8;
+  box-shadow: 0 8px 32px rgba(0,0,0,.06);
+}
+.skill-name {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 18px; font-weight: 700;
+  letter-spacing: -.4px;
+  color: var(--text); margin-bottom: 6px;
+  display: flex; align-items: center; gap: 10px;
+}
+.skill-name svg { color: var(--blue); }
+.skill-level {
+  font-size: 12px; font-weight: 500; color: var(--text-3);
+  margin-bottom: 14px; letter-spacing: .5px; text-transform: uppercase;
+}
+.skill-desc {
+  font-size: 14px; font-weight: 400;
+  color: var(--text-2); line-height: 1.65;
+  margin-bottom: 16px;
+}
+.prog-track {
+  height: 4px; border-radius: 4px;
+  background: var(--border); overflow: hidden;
+}
+.prog-fill {
+  height: 100%; border-radius: 4px;
+  background: linear-gradient(90deg, var(--blue), #2997ff);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 1.1s cubic-bezier(.23,1,.32,1);
+}
+.prog-fill.go { transform: scaleX(1); }
+
+/* ─────────────────────────────────────────
+   PROCESS STEPS  — Apple numbered features
+───────────────────────────────────────── */
+.process-grid {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 32px; margin-top: 64px; text-align: left;
+}
+.process-step {
+  padding: 40px 32px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  transition: border-color .2s, transform .3s cubic-bezier(.23,1,.32,1);
+}
+.process-step:hover {
+  border-color: var(--blue);
+  transform: translateY(-3px);
+}
+.step-num {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 52px; font-weight: 800;
+  letter-spacing: -3px; line-height: 1;
+  color: var(--border); margin-bottom: 20px;
+}
+.step-icon { color: var(--blue); margin-bottom: 14px; }
+.step-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 17px; font-weight: 700;
+  letter-spacing: -.3px;
+  color: var(--text); margin-bottom: 10px;
+}
+.step-desc {
+  font-size: 14px; font-weight: 400;
+  color: var(--text-2); line-height: 1.65;
+}
+
+/* ─────────────────────────────────────────
+   QUOTE SECTION  — Apple editorial quote
+───────────────────────────────────────── */
+.big-quote {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(24px, 4vw, 52px);
+  font-weight: 300; letter-spacing: -1.5px;
+  line-height: 1.25; color: #f5f5f7;
+}
+.big-quote strong { font-weight: 800; }
+
+/* ─────────────────────────────────────────
+   PHILOSOPHY LONG TEXT
+───────────────────────────────────────── */
+.philosophy-body p {
+  font-size: 18px; font-weight: 300;
+  color: var(--text-2); line-height: 1.8;
+  margin-bottom: 22px;
+}
+.philosophy-body p strong { color: var(--text); font-weight: 600; }
+
+/* ─────────────────────────────────────────
+   CTA SECTION
+───────────────────────────────────────── */
+.cta-links-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 16px; margin-top: 52px;
+}
+.cta-link-card {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 18px;
+  padding: 28px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  text-decoration: none; color: #f5f5f7;
+  transition: background .2s, border-color .2s;
+}
+.cta-link-card:hover {
+  background: rgba(255,255,255,.1);
+  border-color: rgba(255,255,255,.2);
+}
+.ctac-name { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.ctac-sub  { font-size: 13px; color: rgba(255,255,255,.4); }
+
+/* ─────────────────────────────────────────
+   FOOTER
+───────────────────────────────────────── */
+.site-footer {
+  background: #1d1d1f;
+  padding: 0;
+}
+.footer-top {
+  max-width: 980px; margin: 0 auto;
+  padding: 40px 24px 24px;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+  display: grid; grid-template-columns: repeat(4,1fr);
+  gap: 24px;
+}
+.footer-col-title {
+  font-size: 11px; font-weight: 600; letter-spacing: .5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.35); margin-bottom: 12px;
+}
+.footer-col a {
+  display: block; font-size: 13px; color: rgba(255,255,255,.55);
+  text-decoration: none; margin-bottom: 8px;
+  transition: color .15s;
+}
+.footer-col a:hover { color: #fff; }
+.footer-bottom {
+  max-width: 980px; margin: 0 auto;
+  padding: 16px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.footer-copy { font-size: 12px; color: rgba(255,255,255,.3); }
+
+/* ─────────────────────────────────────────
+   REVEAL ANIMATIONS
+───────────────────────────────────────── */
+.rev {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity .8s cubic-bezier(.23,1,.32,1),
+              transform .8s cubic-bezier(.23,1,.32,1);
+}
+.rev.on { opacity: 1; transform: none; }
+.d1 { transition-delay: .1s; }
+.d2 { transition-delay: .2s; }
+.d3 { transition-delay: .3s; }
+.d4 { transition-delay: .4s; }
+
+/* ─────────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────────── */
+@media (max-width: 800px) {
+  .nav-links { display: none; }
+  .stat-strip { grid-template-columns: 1fr 1fr; }
+  .stat-cell:nth-child(2) { border-right: none; }
+  .stat-cell:nth-child(3) { border-right: 1px solid var(--border); }
+  .feature-grid { grid-template-columns: 1fr; }
+  .proj-card { grid-template-columns: 1fr; }
+  .proj-card.flip { direction: ltr; }
+  .proj-vis { min-height: 220px; }
+  .proj-content { padding: 40px 32px; }
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+  .skills-grid { grid-template-columns: 1fr; }
+  .process-grid { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .cta-links-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .stat-strip { grid-template-columns: 1fr; }
+  .stat-cell { border-right: none; border-bottom: 1px solid var(--border); }
+  .hero-btns { flex-direction: column; align-items: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- SCROLL BAR -->
+<div id="spb"></div>
+
+<!-- ═══════════════ NAV ═══════════════ -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-brand" href="#">Usama Bashir</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#hire">Hire Me</a></li><li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="nav-cta-link" href="https://github.com/usamabashir786" target="_blank">GitHub ↗</a>
+  </div>
+</nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero">
+  <div class="hero-inner rev">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Available for new projects
+    </div>
+
+    <span class="eyebrow">Developer & Builder</span>
+
+    <h1 class="headline-xl" style="margin-bottom: 20px">
+      Building things<br>the web <em style="font-style:italic; font-weight:300; color:#6e6e73">deserves.</em>
+    </h1>
+
+    <p class="body-copy" style="margin: 0 auto 20px">
+      I craft fast, beautiful, open-source web tools — built with care for the people who use them every single day.
+    </p>
+
+    <div class="hero-typing">
+      I build&nbsp;<span class="tw" id="tw"></span><span class="tcur"></span>
+    </div>
+
+    <div class="hero-btns">
+      <a class="apple-btn" href="#projects">
+        <i data-lucide="layout-grid" style="width:15px;height:15px"></i>
+        See My Projects
+      </a>
+      <a class="apple-btn-outline" href="https://github.com/usamabashir786" target="_blank">
+        <i data-lucide="github" style="width:15px;height:15px"></i>
+        GitHub Profile
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════ STAT STRIP ═══════════════ -->
+<div class="stat-strip">
+  <div class="stat-cell rev">
+    <span class="stat-num">3</span>
+    <div class="stat-desc">Live projects<br>open to the world</div>
+  </div>
+  <div class="stat-cell rev d1">
+    <span class="stat-num">100%</span>
+    <div class="stat-desc">Open source<br>every line of code</div>
+  </div>
+  <div class="stat-cell rev d2">
+    <span class="stat-num">0</span>
+    <div class="stat-desc">Frameworks<br>pure vanilla web</div>
+  </div>
+  <div class="stat-cell rev d3">
+    <span class="stat-num">∞</span>
+    <div class="stat-desc">Iterations<br>good enough never is</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════ ABOUT ═══════════════ -->
+<section class="section bg-white" id="about">
+  <div class="section-inner">
+    <span class="eyebrow rev">About Me</span>
+    <h2 class="headline-lg rev d1">Not just a developer.<br>A craftsman.</h2>
+
+    <div class="about-grid">
+      <div class="about-prose rev d2">
+        <p>
+          My name is <strong>Usama Bashir</strong>, and I am a self-taught web developer from Pakistan. I did not learn to code because someone handed me a curriculum — I learned because I had problems I wanted to solve and ideas I needed to bring to life. That instinct has never faded.
+        </p>
+        <p>
+          I believe that great software is invisible. It gets out of your way. It does exactly what you need, in exactly the way you expected, without friction, without confusion, and without making you feel small. That belief shapes every single decision I make — from the weight of a font to the timing of a transition to the exact wording of an error message.
+        </p>
+        <p>
+          Everything I build is open source. Not for clout. Because I genuinely believe that knowledge compounds when it is shared, and that software built for people should be accessible to people. Every project in my portfolio is free to use, free to read, and free to learn from.
+        </p>
+        <p>
+          I am actively growing into React, Node.js, and full-stack development. The fundamentals are solid. The ambition is permanent. The work continues.
+        </p>
+        <div style="margin-top:28px">
+          <a class="apple-link" href="https://github.com/usamabashir786" target="_blank">View my work on GitHub</a>
+        </div>
+      </div>
+
+      <div class="rev d3">
+        <div class="feature-grid" style="margin-top:0; border-radius:20px; grid-template-columns: repeat(2,1fr)">
+          <div class="feature-cell" style="grid-column: 1/-1; border-bottom: 1px solid var(--border)">
+            <div class="feature-icon"><i data-lucide="zap" style="width:28px;height:28px"></i></div>
+            <div class="feature-title">Speed Without Shortcuts</div>
+            <div class="feature-desc">Fast means iterating, shipping, and improving — not cutting corners and hoping it holds together.</div>
+          </div>
+          <div class="feature-cell" style="border-right: 1px solid var(--border)">
+            <div class="feature-icon"><i data-lucide="eye" style="width:28px;height:28px"></i></div>
+            <div class="feature-title">Obsessive Detail</div>
+            <div class="feature-desc">2px of wrong spacing. A transition that's 50ms too slow. I notice these things and I fix them.</div>
+          </div>
+          <div class="feature-cell">
+            <div class="feature-icon"><i data-lucide="heart" style="width:28px;height:28px"></i></div>
+            <div class="feature-title">Built for People</div>
+            <div class="feature-desc">Every tool I ship solves a real problem for a real person. That is the only metric that matters.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════ PROJECTS ═══════════════ -->
+<section class="section bg-alt" id="projects">
+  <div class="section-inner">
+    <span class="eyebrow rev">Selected Work</span>
+    <h2 class="headline-lg rev d1">Three tools.<br>One mission.</h2>
+    <p class="body-copy rev d2" style="margin: 16px auto 0">
+      Every project began as a personal frustration — a gap in what existed. So I built what I needed, and then I made it free for everyone else with the same problem.
+    </p>
+
+    <div class="proj-grid">
+
+      <!-- PROJECT 1 — Resume Builder -->
+      <div class="proj-card rev">
+        <div class="proj-vis proj-vis-resume">
+          <div class="vis-card">
+            <div class="vis-avatar"></div>
+            <div class="vis-line w100"></div>
+            <div class="vis-line w75"></div>
+            <div class="vis-line w55"></div>
+            <div class="vis-line w100"></div>
+            <div class="vis-line w75"></div>
+            <div class="vis-line w55"></div>
+          </div>
+        </div>
+        <div class="proj-content">
+          <div class="proj-num">Project 01 of 03</div>
+          <div class="proj-tag">Productivity</div>
+          <div class="proj-title">Resume Builder</div>
+          <p class="proj-body">
+            Your resume has six seconds to communicate years of work. The Resume Builder makes those six seconds count. Pick a layout, fill in your story, export a document that actually gets you noticed. No subscription. No watermarks. No friction. Just a professional resume, built fast, completely free.
+          </p>
+          <div class="proj-links">
+            <a class="apple-link" href="https://usamabashir786.github.io/Resume-Builder/" target="_blank">Open app</a>
+            <a class="apple-link-sm" href="https://github.com/usamabashir786/Resume-Builder" target="_blank">Source code</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECT 2 — Roadmap Generator -->
+      <div class="proj-card flip rev d1">
+        <div class="proj-vis proj-vis-roadmap">
+          <div class="vis-card" style="padding:20px 16px">
+            <div class="vis-nodes">
+              <div class="vn-wrap"><div class="vn vn-active"></div><div style="width:2px;height:18px;background:rgba(52,199,89,.2);margin:0 auto"></div></div>
+              <div class="vn-wrap"><div class="vn vn-done"></div><div style="width:2px;height:18px;background:rgba(0,0,0,.08);margin:0 auto"></div></div>
+              <div class="vn-wrap"><div class="vn vn-done"></div><div style="width:2px;height:18px;background:rgba(0,0,0,.08);margin:0 auto"></div></div>
+              <div class="vn-wrap"><div class="vn vn-done"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="proj-content">
+          <div class="proj-num">Project 02 of 03</div>
+          <div class="proj-tag">Learning</div>
+          <div class="proj-title">Roadmap Generator</div>
+          <p class="proj-body">
+            The hardest part of learning anything is not the learning — it is knowing where to start. The Roadmap Generator turns any skill or career goal into a clear, ordered learning path. Type in what you want to master. Get back a roadmap that tells you exactly what to pick up first, what comes after, and how the whole journey fits together from where you are standing right now.
+          </p>
+          <div class="proj-links">
+            <a class="apple-link" href="https://usamabashir786.github.io/Roadmap-Generator/" target="_blank">Open app</a>
+            <a class="apple-link-sm" href="https://github.com/usamabashir786/Roadmap-Generator" target="_blank">Source code</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECT 3 — Trading Seekhlo -->
+      <div class="proj-card rev d2">
+        <div class="proj-vis proj-vis-trading">
+          <div class="vis-card" style="padding:16px">
+            <div class="candles">
+              <div class="cnd up"><div class="cnd-wick" style="height:12px;background:#34c759"></div><div class="cnd-body" style="height:24px"></div><div class="cnd-wick" style="height:7px;background:#34c759"></div></div>
+              <div class="cnd dn"><div class="cnd-wick" style="height:8px;background:#ff3b30"></div><div class="cnd-body" style="height:16px"></div><div class="cnd-wick" style="height:10px;background:#ff3b30"></div></div>
+              <div class="cnd up"><div class="cnd-wick" style="height:16px;background:#34c759"></div><div class="cnd-body" style="height:38px"></div><div class="cnd-wick" style="height:6px;background:#34c759"></div></div>
+              <div class="cnd up"><div class="cnd-wick" style="height:7px;background:#34c759"></div><div class="cnd-body" style="height:28px"></div><div class="cnd-wick" style="height:9px;background:#34c759"></div></div>
+              <div class="cnd dn"><div class="cnd-wick" style="height:10px;background:#ff3b30"></div><div class="cnd-body" style="height:14px"></div><div class="cnd-wick" style="height:7px;background:#ff3b30"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="proj-content">
+          <div class="proj-num">Project 03 of 03</div>
+          <div class="proj-tag">Finance</div>
+          <div class="proj-title">Trading Seekhlo</div>
+          <p class="proj-body">
+            The financial markets have always felt like a closed club — intimidating vocabulary, steep learning curve, and too many people trying to sell you a course. Trading Seekhlo changes that. It explains charts, candles, support and resistance, moving averages, and the trader's mindset in plain, honest language — the way a knowledgeable friend would explain it, not a professor who needs to sound important.
+          </p>
+          <div class="proj-links">
+            <a class="apple-link" href="https://usamabashir786.github.io/TradingSeekhloo" target="_blank">Open app</a>
+            <a class="apple-link-sm" href="https://github.com/usamabashir786/TradingSeekhloo" target="_blank">Source code</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════ QUOTE ═══════════════ -->
+<section class="section bg-dark" style="padding: 120px 24px">
+  <div class="section-inner-narrow rev">
+    <p class="big-quote" style="color:#f5f5f7">
+      "The best software is the kind people use <strong>without ever thinking</strong> about how it was made. That invisibility — that effortlessness — is the hardest thing to achieve, and the only standard worth aiming for."
+    </p>
+    <div style="margin-top:28px; font-size:14px; color:rgba(255,255,255,.3); letter-spacing:1px; text-transform:uppercase">
+      — Usama Bashir
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SKILLS ═══════════════ -->
+<section class="section bg-white" id="skills">
+  <div class="section-inner">
+    <span class="eyebrow rev">Technical Skills</span>
+    <h2 class="headline-lg rev d1">The tools<br>I rely on.</h2>
+    <p class="body-copy rev d2" style="margin: 16px auto 0">
+      I have a strong opinion about tools: use what solves the problem cleanly. Here is what I actually reach for every day.
+    </p>
+
+    <div class="skills-grid">
+
+      <div class="skill-item rev">
+        <div class="skill-name"><i data-lucide="code-2" style="width:20px;height:20px"></i> HTML5</div>
+        <div class="skill-level">Expert · 95%</div>
+        <div class="skill-desc">Semantic, accessible, structured markup is the foundation on which everything else stands. I write HTML that is clean, meaningful, and built to last — not just valid, but intentional.</div>
+        <div class="prog-track"><div class="prog-fill" data-w=".95"></div></div>
+      </div>
+
+      <div class="skill-item rev d1">
+        <div class="skill-name"><i data-lucide="palette" style="width:20px;height:20px"></i> CSS3</div>
+        <div class="skill-level">Expert · 90%</div>
+        <div class="skill-desc">Grid, Flexbox, custom properties, keyframe animations, responsive design — I write CSS that does not need to be undone later. No hacks, no !importants, no apologies.</div>
+        <div class="prog-track"><div class="prog-fill" data-w=".90"></div></div>
+      </div>
+
+      <div class="skill-item rev d2">
+        <div class="skill-name"><i data-lucide="braces" style="width:20px;height:20px"></i> JavaScript ES6+</div>
+        <div class="skill-level">Advanced · 82%</div>
+        <div class="skill-desc">Arrow functions, destructuring, modules, async/await, DOM manipulation — clean, readable, functional vanilla JS. No framework required. No npm install needed. It just works.</div>
+        <div class="prog-track"><div class="prog-fill" data-w=".82"></div></div>
+      </div>
+
+      <div class="skill-item rev d3">
+        <div class="skill-name"><i data-lucide="wind" style="width:20px;height:20px"></i> Tailwind CSS</div>
+        <div class="skill-level">Advanced · 85%</div>
+        <div class="skill-desc">Utility-first CSS done right — fast prototyping, consistent design tokens, no dead styles in production. Extended configs, custom plugins, and a disciplined approach to class composition.</div>
+        <div class="prog-track"><div class="prog-fill" data-w=".85"></div></div>
+      </div>
+
+      <div class="skill-item rev">
+        <div class="skill-name"><i data-lucide="git-branch" style="width:20px;height:20px"></i> Git & GitHub</div>
+        <div class="skill-level">Advanced · 80%</div>
+        <div class="skill-desc">Version control, branching, open-source workflow, GitHub Pages deployment. I live in the terminal, I am comfortable with rebasing, and I write commit messages that actually mean something.</div>
+        <div class="prog-track"><div class="prog-fill" data-w=".80"></div></div>
+      </div>
+
+      <div class="skill-item rev d1">
+        <div class="skill-name"><i data-lucide="layers" style="width:20px;height:20px"></i> React · Growing</div>
+        <div class="skill-level">Learning · 55%</div>
+        <div class="skill-desc">Actively building with React — components, hooks, state management, and the ecosystem around it. The fundamentals from vanilla JS transfer cleanly. The advanced patterns are coming fast.</div>
+        <div class="prog-track"><div class="prog-fill" data-w=".55"></div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════ PROCESS ═══════════════ -->
+<section class="section bg-alt" id="process">
+  <div class="section-inner">
+    <span class="eyebrow rev">How I Work</span>
+    <h2 class="headline-lg rev d1">From idea<br>to shipped.</h2>
+    <p class="body-copy rev d2" style="margin: 16px auto 0">
+      A clear, repeatable process developed over dozens of iterations and refined with every project I have ever shipped.
+    </p>
+
+    <div class="process-grid">
+      <div class="process-step rev">
+        <div class="step-num">01</div>
+        <div class="step-icon"><i data-lucide="search" style="width:24px;height:24px"></i></div>
+        <div class="step-title">Define the Problem Precisely</div>
+        <div class="step-desc">Every project starts with a single sentence: what is the exact problem this solves? If I cannot write that sentence clearly, the project is not ready. Clarity before code, always.</div>
+      </div>
+      <div class="process-step rev d1">
+        <div class="step-num">02</div>
+        <div class="step-icon"><i data-lucide="pencil" style="width:24px;height:24px"></i></div>
+        <div class="step-title">Sketch Before Designing</div>
+        <div class="step-desc">Pen and paper first. Quick, ugly boxes and arrows. This forces me to think about structure and logic before pixels — before I get distracted by how beautiful something could look.</div>
+      </div>
+      <div class="process-step rev d2">
+        <div class="step-num">03</div>
+        <div class="step-icon"><i data-lucide="code-2" style="width:24px;height:24px"></i></div>
+        <div class="step-title">Build a Solid Foundation</div>
+        <div class="step-desc">HTML structure first. Semantic, clean, thoughtful. Then the CSS base. I never skip this because shortcuts here always cost double further down the road — and I have learned that lesson the hard way.</div>
+      </div>
+      <div class="process-step rev d3">
+        <div class="step-num">04</div>
+        <div class="step-icon"><i data-lucide="sparkles" style="width:24px;height:24px"></i></div>
+        <div class="step-title">Polish Until It Feels Right</div>
+        <div class="step-desc">Transitions. Hover states. Focus rings. Micro-interactions. Loading states. Empty states. The parts most developers skip — I slow down here because this is where the soul of the product lives.</div>
+      </div>
+      <div class="process-step rev">
+        <div class="step-num">05</div>
+        <div class="step-icon"><i data-lucide="smartphone" style="width:24px;height:24px"></i></div>
+        <div class="step-title">Test on the Worst Device</div>
+        <div class="step-desc">The cheapest phone I can find. The slowest browser. The worst connection. If it works there, it works everywhere. This is the test most developers skip and the one that matters most.</div>
+      </div>
+      <div class="process-step rev d1">
+        <div class="step-num">06</div>
+        <div class="step-icon"><i data-lucide="rocket" style="width:24px;height:24px"></i></div>
+        <div class="step-title">Ship. Then Keep Going.</div>
+        <div class="step-desc">Done means genuinely useful — not perfect. I ship when it is ready for real people, then I keep iterating based on what real people actually do with it. Every project I ship is still actively maintained.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════ PHILOSOPHY ═══════════════ -->
+<section class="section bg-white">
+  <div class="section-inner-narrow">
+    <span class="eyebrow rev">Design Philosophy</span>
+    <h2 class="headline-lg rev d1" style="margin-bottom:48px">Why the details<br>nobody sees matter.</h2>
+
+    <div class="philosophy-body rev d2">
+      <p>
+        There is a story about Steve Jobs insisting the circuit boards inside the first Macintosh be beautiful — even though no customer would ever open the case. His engineers thought he was crazy. He was not. He understood something that most people in technology still do not: <strong>the care you put into the invisible parts shows up in the whole thing</strong>, in ways that are hard to articulate but impossible to miss.
+      </p>
+      <p>
+        I think about that often. Not to compare myself to anyone — but because it captures a philosophy I have arrived at independently, through the experience of building things and using things and noticing the difference between software that feels alive and software that feels like it was assembled by someone who had somewhere else to be.
+      </p>
+      <p>
+        The details nobody sees are transitions that take exactly 200 milliseconds instead of 300. They are font sizes that create a clear hierarchy without anyone consciously noticing why the page is easy to read. They are error messages that explain what went wrong and how to fix it — not just a code and a link to a help page that does not help. They are focus states that are visible without being ugly, and button labels that say exactly what the button does.
+      </p>
+      <p>
+        These are not features. Nobody lists them in reviews. But they accumulate into an experience that feels <strong>considered and respectful</strong> — or one that feels careless and cheap. That difference is what determines whether people keep using something or quietly stop.
+      </p>
+      <p>
+        I build things for people who deserve better than careless. People trying to get a job. People learning something hard. People who want to understand a market that was never designed to be understood by them. Every small decision I make — the hover state on a button, the empty state on a form, the exact word in a placeholder — is made with those people in mind.
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════ CONTACT / CTA ═══════════════ -->
+<section class="section bg-dark" id="contact" style="padding: 120px 24px">
+  <div class="section-inner rev">
+    <span class="eyebrow" style="color:#2997ff">Get in Touch</span>
+    <h2 class="headline-lg" style="color:#f5f5f7; margin-bottom:16px">Got a project<br>in mind?</h2>
+    <p style="font-size:19px; font-weight:300; color:#a1a1a6; max-width:520px; margin:0 auto 16px; line-height:1.6">
+      I am available for freelance work, open-source collaboration, and honest conversations about building things that matter.
+    </p>
+    <p style="font-size:15px; font-weight:400; color:#6e6e73; max-width:420px; margin:0 auto 48px; line-height:1.7">
+      I respond to every message personally. No automated replies, no cold templates — just a real conversation about your real problem.
+    </p>
+
+    <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom:56px">
+      <a class="apple-btn" href="mailto:usamabashir@example.com" style="background:#2997ff">
+        <i data-lucide="mail" style="width:15px;height:15px"></i>
+        Send an Email
+      </a>
+      <a class="apple-btn-outline" href="https://github.com/usamabashir786" target="_blank" style="color:#2997ff; border-color:#2997ff">
+        <i data-lucide="github" style="width:15px;height:15px"></i>
+        GitHub Profile
+      </a>
+    </div>
+
+    <div class="cta-links-grid">
+      <a class="cta-link-card" href="https://usamabashir786.github.io/Resume-Builder/" target="_blank">
+        <div>
+          <div class="ctac-name">Resume Builder</div>
+          <div class="ctac-sub">Build your resume now</div>
+        </div>
+        <i data-lucide="arrow-up-right" style="width:18px;height:18px;color:rgba(255,255,255,.3)"></i>
+      </a>
+      <a class="cta-link-card" href="https://usamabashir786.github.io/Roadmap-Generator/" target="_blank">
+        <div>
+          <div class="ctac-name">Roadmap Generator</div>
+          <div class="ctac-sub">Plan your learning path</div>
+        </div>
+        <i data-lucide="arrow-up-right" style="width:18px;height:18px;color:rgba(255,255,255,.3)"></i>
+      </a>
+      <a class="cta-link-card" href="https://usamabashir786.github.io/TradingSeekhloo" target="_blank">
+        <div>
+          <div class="ctac-name">Trading Seekhlo</div>
+          <div class="ctac-sub">Learn the markets</div>
+        </div>
+        <i data-lucide="arrow-up-right" style="width:18px;height:18px;color:rgba(255,255,255,.3)"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ HIRE ME + DONATE ═══════════════ -->
+<section class="section bg-alt" id="hire">
+  <div class="section-inner">
+
+    <span class="eyebrow rev">Work With Me</span>
+    <h2 class="headline-lg rev d1">Let's build<br>something <em style="font-style:italic; font-weight:300; color:#6e6e73">great.</em></h2>
+    <p class="body-copy rev d2" style="margin: 16px auto 48px">
+      Whether you need a custom website, a business tool, or a project built from scratch — I am available to help you make it real.
+    </p>
+
+    <!-- TWO CARDS ROW -->
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:20px" class="rev d2">
+
+      <!-- HIRE ME -->
+      <div style="background:#fff; border:1px solid var(--border); border-radius:22px; padding:48px 44px; text-align:left">
+        <div style="width:52px;height:52px;background:#f5f5f7;border:1px solid var(--border);border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:24px">
+          <i data-lucide="laptop" style="width:24px;height:24px;color:var(--blue)"></i>
+        </div>
+        <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:26px;font-weight:800;letter-spacing:-1px;color:var(--text);margin-bottom:12px">Hire Me</div>
+        <p style="font-size:15px;font-weight:400;color:var(--text-2);line-height:1.7;margin-bottom:28px">
+          Need a custom website for your business, brand, or personal project? I design and build clean, fast, professional websites tailored exactly to what you need — from a simple landing page to a fully functional web application. No templates. No bloat. Built right, the first time.
+        </p>
+
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:32px">
+          <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text-2)">
+            <i data-lucide="check-circle" style="width:16px;height:16px;color:#34c759;flex-shrink:0"></i>
+            Custom business websites & landing pages
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text-2)">
+            <i data-lucide="check-circle" style="width:16px;height:16px;color:#34c759;flex-shrink:0"></i>
+            Portfolio & personal brand websites
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text-2)">
+            <i data-lucide="check-circle" style="width:16px;height:16px;color:#34c759;flex-shrink:0"></i>
+            Web tools & custom project builds
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text-2)">
+            <i data-lucide="check-circle" style="width:16px;height:16px;color:#34c759;flex-shrink:0"></i>
+            Fast, mobile-first, open-source quality
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <a href="https://wa.me/923196977218" target="_blank" class="apple-btn" style="justify-content:center;background:#25d366">
+            <i data-lucide="message-circle" style="width:16px;height:16px"></i>
+            WhatsApp: 03196977218
+          </a>
+          <a href="mailto:usamahayuki@gmail.com" class="apple-btn-outline" style="justify-content:center">
+            <i data-lucide="mail" style="width:16px;height:16px"></i>
+            usamahayuki@gmail.com
+          </a>
+        </div>
+      </div>
+
+      <!-- DONATE -->
+      <div style="background:#1d1d1f; border:1px solid rgba(255,255,255,.08); border-radius:22px; padding:48px 44px; text-align:left; position:relative; overflow:hidden">
+        <!-- subtle glow -->
+        <div style="position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(41,151,255,.12),transparent 70%);top:-80px;right:-80px;pointer-events:none"></div>
+
+        <div style="width:52px;height:52px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:24px;position:relative;z-index:1">
+          <i data-lucide="heart" style="width:24px;height:24px;color:#ff6b6b"></i>
+        </div>
+        <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:26px;font-weight:800;letter-spacing:-1px;color:#f5f5f7;margin-bottom:12px;position:relative;z-index:1">Support My Work</div>
+        <p style="font-size:15px;font-weight:400;color:rgba(255,255,255,.5);line-height:1.7;margin-bottom:28px;position:relative;z-index:1">
+          Everything I build is free, open source, and built with genuine care. If a tool I made saved you time, helped you get a job, or made your life a little easier — consider making a financial contribution. Even a small amount helps me keep building, keep improving, and keep everything free for everyone.
+        </p>
+
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:20px 22px;margin-bottom:28px;position:relative;z-index:1">
+          <div style="font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:14px">Your contribution supports</div>
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(255,255,255,.6)">
+              <i data-lucide="zap" style="width:15px;height:15px;color:#fbbf24;flex-shrink:0"></i>
+              Building new free tools for everyone
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(255,255,255,.6)">
+              <i data-lucide="refresh-cw" style="width:15px;height:15px;color:#fbbf24;flex-shrink:0"></i>
+              Maintaining and improving existing projects
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(255,255,255,.6)">
+              <i data-lucide="book-open" style="width:15px;height:15px;color:#fbbf24;flex-shrink:0"></i>
+              Keeping all software free &amp; open source
+            </div>
+          </div>
+        </div>
+
+        <!-- PAYMENT OPTIONS -->
+        <div style="display:flex;flex-direction:column;gap:10px;position:relative;z-index:1">
+
+          <!-- EasyPaisa -->
+          <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div style="width:38px;height:38px;border-radius:10px;background:#4CAF50;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px">💚</div>
+              <div>
+                <div style="font-size:13px;font-weight:700;color:#f5f5f7;letter-spacing:-.2px">EasyPaisa</div>
+                <div style="font-size:12px;color:rgba(255,255,255,.4)">Usama Bashir</div>
+              </div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-size:15px;font-weight:700;color:#4ade80;letter-spacing:.3px;font-family:'Bricolage Grotesque',sans-serif">+92 319 6977218</div>
+              <button onclick="navigator.clipboard.writeText('03196977218');this.textContent='Copied ✓';setTimeout(()=>this.textContent='Copy Number',1800)" style="font-size:11px;color:rgba(255,255,255,.35);background:none;border:none;cursor:pointer;padding:0;margin-top:2px;font-family:inherit">Copy Number</button>
+            </div>
+          </div>
+
+          <!-- JazzCash -->
+          <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div style="width:38px;height:38px;border-radius:10px;background:#e91e63;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px">❤️</div>
+              <div>
+                <div style="font-size:13px;font-weight:700;color:#f5f5f7;letter-spacing:-.2px">JazzCash</div>
+                <div style="font-size:12px;color:rgba(255,255,255,.4)">Usama Bashir</div>
+              </div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-size:15px;font-weight:700;color:#f472b6;letter-spacing:.3px;font-family:'Bricolage Grotesque',sans-serif">+92 319 6977218</div>
+              <button onclick="navigator.clipboard.writeText('03196977218');this.textContent='Copied ✓';setTimeout(()=>this.textContent='Copy Number',1800)" style="font-size:11px;color:rgba(255,255,255,.35);background:none;border:none;cursor:pointer;padding:0;margin-top:2px;font-family:inherit">Copy Number</button>
+            </div>
+          </div>
+
+          <a href="mailto:usamahayuki@gmail.com?subject=Donation - Supporting Your Work" style="display:flex;align-items:center;justify-content:center;gap:8px;background:transparent;color:rgba(255,255,255,.6);border:1.5px solid rgba(255,255,255,.15);font-size:14px;font-weight:500;padding:11px 22px;border-radius:980px;text-decoration:none">
+            <i data-lucide="mail" style="width:16px;height:16px"></i>
+            usamahayuki@gmail.com
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- BOTTOM CONTACT BAR -->
+    <div style="background:#fff;border:1px solid var(--border);border-radius:18px;padding:28px 36px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px" class="rev d3">
+      <div>
+        <div style="font-size:13px;font-weight:600;color:var(--text-3);letter-spacing:.8px;text-transform:uppercase;margin-bottom:4px">Reach out directly</div>
+        <div style="font-size:16px;font-weight:500;color:var(--text)">Quick response guaranteed — I read every message.</div>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="https://wa.me/923196977218" target="_blank" class="apple-btn" style="background:#25d366">
+          <i data-lucide="message-circle" style="width:15px;height:15px"></i>
+          WhatsApp
+        </a>
+        <a href="mailto:usamahayuki@gmail.com" class="apple-btn-outline">
+          <i data-lucide="mail" style="width:15px;height:15px"></i>
+          Email
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-col">
+      <div class="footer-col-title">Projects</div>
+      <a href="https://usamabashir786.github.io/Resume-Builder/" target="_blank">Resume Builder</a>
+      <a href="https://usamabashir786.github.io/Roadmap-Generator/" target="_blank">Roadmap Generator</a>
+      <a href="https://usamabashir786.github.io/TradingSeekhloo" target="_blank">Trading Seekhlo</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Navigate</div>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Connect</div>
+      <a href="https://github.com/usamabashir786" target="_blank">GitHub</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Built With</div>
+      <a href="#">HTML5</a>
+      <a href="#">CSS3</a>
+      <a href="#">Vanilla JavaScript</a>
+      <a href="#">GitHub Pages</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">Copyright © 2025 Usama Bashir. All rights reserved.</div>
+    <div class="footer-copy">Open Source · Pakistan</div>
+  </div>
+</footer>
+
+<!-- ═══════════════ SCRIPTS ═══════════════ -->
+<script>
+lucide.createIcons();
+
+/* typing */
+const words = ['fast web tools.','clean interfaces.','open-source software.','real solutions.','with purpose.'];
+let wi=0,ci=0,del=false,wait=false;
+const el = document.getElementById('tw');
+const type = () => {
+  if (wait) { setTimeout(type, 1600); wait=false; return; }
+  const w = words[wi];
+  if (!del) {
+    el.textContent = w.slice(0, ++ci);
+    if (ci === w.length) { del=true; wait=true; }
+    setTimeout(type, 80);
+  } else {
+    el.textContent = w.slice(0, --ci);
+    if (ci === 0) { del=false; wi=(wi+1)%words.length; }
+    setTimeout(type, 40);
+  }
+};
+setTimeout(type, 900);
+
+/* scroll reveal */
+const ro = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); ro.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.rev').forEach(el => ro.observe(el));
+
+/* skill bars */
+const bo = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const f = e.target.querySelector('.prog-fill');
+      if (f) { f.style.transform = `scaleX(${f.dataset.w})`; f.classList.add('go'); }
+      bo.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.4 });
+document.querySelectorAll('.skill-item').forEach(el => bo.observe(el));
+
+/* scroll progress */
+const spb = document.getElementById('spb');
+window.addEventListener('scroll', () => {
+  const pct = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
+  spb.style.width = (pct * 100) + '%';
+}, { passive: true });
+</script>
+
+</body>
+</html>
